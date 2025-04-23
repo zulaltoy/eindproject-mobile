@@ -10,6 +10,7 @@ export type HomeStackParamList = {
 export type SearchStackParamList = {
     SearchScreen: undefined;
     MovieDetail: { movieId: number };
+    SeriesDetail: { seriesId: number };
 }
 export type FavoritesStackParamList = {
     FavoritesScreen: undefined;
@@ -32,7 +33,8 @@ export type DrawerNavProps<T extends keyof DrawerParamList> = DrawerScreenProps<
 
 declare global {
     namespace ReactNavigation {
-        interface RootParamList extends HomeStackParamList, SearchStackParamList,
+        interface RootParamList 
+        extends HomeStackParamList, SearchStackParamList,
          FavoritesStackParamList, TabParamList, DrawerParamList { }
     }
 }

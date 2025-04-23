@@ -4,12 +4,15 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import SearchScreen from '../screens/SearchScreen';
 import HomeScreen from '../screens/HomeScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
+import HomeStackNavigator from './HomeStackNavigator';
+
 
 const Tab = createBottomTabNavigator();
+
 const TabNavigator = () => {
   return (
     <Tab.Navigator>
-      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="HomeTab" component={HomeStackNavigator} />
       <Tab.Screen name="Search" component={SearchScreen} />
       <Tab.Screen name='Favorites' component={FavoritesScreen} />
     </Tab.Navigator>
