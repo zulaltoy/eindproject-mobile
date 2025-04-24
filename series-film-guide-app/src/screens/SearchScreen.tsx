@@ -1,9 +1,14 @@
+import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 
-function SearchScreen() {
+const SearchScreen = () => {
   return (
-    <div>SearchScreen</div>
+    <View>
+      <Text>SearchScreen</Text>
+    </View>
   )
 }
 
 export default SearchScreen
+
+const styles = StyleSheet.create({})

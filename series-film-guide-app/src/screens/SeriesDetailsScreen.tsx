@@ -1,9 +1,14 @@
+import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 
-function SeriesDetailsScreen() {
+const SeriesDetailsScreen = () => {
   return (
-    <div>s</div>
+    <View>
+      <Text>SeriesDetailsScreen</Text>
+    </View>
   )
 }
 
 export default SeriesDetailsScreen
+
+const styles = StyleSheet.create({})

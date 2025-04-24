@@ -12,7 +12,7 @@ const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
   return (
     <Tab.Navigator>
-      <Tab.Screen name="HomeTab" component={HomeStackNavigator} />
+      <Tab.Screen name="HomeTab" component={HomeStackNavigator} options={{headerShown:false}} />
       <Tab.Screen name="Search" component={SearchScreen} />
       <Tab.Screen name='Favorites' component={FavoritesScreen} />
     </Tab.Navigator>
