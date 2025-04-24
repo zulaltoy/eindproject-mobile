@@ -23,6 +23,9 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra":{
+      "tmdbApiKey":"d2c1a205afb12cc4e989a93a9d333c46"
     }
   }
 }
