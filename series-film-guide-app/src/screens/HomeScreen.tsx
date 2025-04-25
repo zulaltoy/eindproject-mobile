@@ -13,6 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 import { fetchPopularMovies, fetchPopularSeries } from "../api/tmdb";
 import { FlatList } from "react-native-gesture-handler";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import TitleText from "../components/titleText";
 
 type HomeScreenNavigationProp = StackNavigationProp<
   HomeStackParamList,
@@ -53,11 +54,12 @@ const HomeScreen = () => {
     );
   }
 
-  const renderItem=(item:Movie | Series)=>(
+  const renderMovieItem=(item:Movie )=>(
     <TouchableOpacity
     style={{marginRight: 10 ,width: 120}}
       onPress={() =>
-        navigation.navigate("MovieDetail", { movieId: item.id })
+        navigation.navigate("MovieDetail", 
+          { url:`https://www.themoviedb.org/movie/${item.id}`,})
       }
     >
       <Image
@@ -75,10 +77,33 @@ const HomeScreen = () => {
       <Text style={{ fontSize: 12, color: 'gray' }}>⭐ {item.vote_average}</Text>
     </TouchableOpacity>
   );
+  const renderSeriesItem=(item:Series )=>(
+    <TouchableOpacity
+    style={{marginRight: 10 ,width: 120}}
+      onPress={() =>
+        navigation.navigate("SeriesDetail", 
+          { url:`https://www.themoviedb.org/movie/${item.id}`, })
+      }
+    >
+      <Image
+        source={{
+          uri: `https://image.tmdb.org/t/p/w500${item.poster_path}`
+        }}
+        style={{width: 120, height: 180, borderRadius: 10 ,marginBottom: 5}}
+        
+      />
+      <Text style={{
+          fontSize: 14,
+          fontWeight: 'bold',
+        }}
+        numberOfLines={1}>{item.name}</Text>
+      <Text style={{ fontSize: 12, color: 'gray' }}>⭐ {item.vote_average}</Text>
+    </TouchableOpacity>
+  );
 
   return (
     <View style={{ flex: 1, paddingTop: 10, backgroundColor: '#fff' }}>
-      {/* Film Başlığı */}
+
       <View
         style={{
           flexDirection: 'row',
@@ -90,20 +115,20 @@ const HomeScreen = () => {
         }}
       >
         <MaterialCommunityIcons name="movie-open" size={24} color="tomato" />
-        <Text style={{ fontSize: 22, fontWeight: 'bold' }}>Popular Movies</Text>
+        <TitleText style={{ fontSize: 22 }}>Popular Movies</TitleText>
       </View>
 
-      {/* Filmler Listesi */}
+      
       <FlatList
         horizontal
         data={movies}
-        renderItem={({ item }) => renderItem(item)}
+        renderItem={({ item }) => renderMovieItem(item)}
         keyExtractor={(item) => item.id.toString()}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingLeft: 10, paddingBottom: 10 }}
       />
 
-      {/* Dizi Başlığı */}
+      
       <View
         style={{
           flexDirection: 'row',
@@ -115,14 +140,14 @@ const HomeScreen = () => {
         }}
       >
         <MaterialCommunityIcons name="television-play" size={24} color="dodgerblue" />
-        <Text style={{ fontSize: 22, fontWeight: 'bold' }}>Popular Series</Text>
+        <TitleText style={{ fontSize: 22}}>Popular Series</TitleText>
       </View>
 
-      {/* Diziler Listesi */}
+      
       <FlatList
         horizontal
         data={series}
-        renderItem={({ item }) => renderItem(item)}
+        renderItem={({ item }) => renderSeriesItem(item)}
         keyExtractor={(item) => item.id.toString()}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingLeft: 10, paddingBottom: 10 }}
