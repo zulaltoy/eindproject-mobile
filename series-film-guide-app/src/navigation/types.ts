@@ -2,6 +2,15 @@ import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import { DrawerScreenProps } from "@react-navigation/drawer";
 import { StackScreenProps } from "@react-navigation/stack";
 
+export type searchItem = {
+  id: number;
+  title?: string;
+  name?: string;
+  poster_path: string | null;
+  vote_average: number;
+  media_type: "movie" | "tv";
+};
+
 export interface Movie {
   id: number;
   title: string;
@@ -10,7 +19,7 @@ export interface Movie {
 }
 export interface Series {
   id: number;
-  title: string;
+  name: string;
   poster_path: string;
   vote_average: number;
 }
@@ -30,8 +39,8 @@ export interface SeriesDetail extends Series {
 
 export type HomeStackParamList = {
   HomeScreen: undefined;
-  MovieDetail: { movieId: number };
-  SeriesDetail: { seriesId: number };
+  MovieDetail: { url: string };
+  SeriesDetail: { url: string };
 };
 export type SearchStackParamList = {
   SearchScreen: undefined;
@@ -52,8 +61,9 @@ export type DrawerParamList = {
   Profile: undefined;
   Settings: undefined;
 };
-export type StackNavProps<T extends keyof HomeStackParamList> =
+export type HomeStackNavProps<T extends keyof HomeStackParamList> =
   StackScreenProps<HomeStackParamList, T>;
+  
 export type TabNavProps<T extends keyof TabParamList> = BottomTabScreenProps<
   TabParamList,
   T
