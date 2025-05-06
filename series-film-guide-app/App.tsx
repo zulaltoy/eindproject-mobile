@@ -5,6 +5,13 @@ import { StyleSheet, Text, View } from 'react-native';
 import DrawerNavigator from './src/navigation/DrawerNavigator'; 
 import 'react-native-gesture-handler';
 import { useFonts, Felipa_400Regular } from '@expo-google-fonts/felipa';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Provider } from 'react-redux';
+import { store } from './store/store';
+
+
+const queryClient = new QueryClient();
+
 export default function App() {
 
   const [fontsLoaded] = useFonts({
@@ -19,9 +26,13 @@ export default function App() {
     )
   }
   return (
+    <Provider store={store}>
+    <QueryClientProvider client={queryClient}>
     <NavigationContainer>
       <DrawerNavigator />
     </NavigationContainer>
+    </QueryClientProvider>
+    </Provider>
   );
 }
 

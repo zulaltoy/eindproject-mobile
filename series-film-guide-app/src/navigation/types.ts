@@ -2,6 +2,17 @@ import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import { DrawerScreenProps } from "@react-navigation/drawer";
 import { StackScreenProps } from "@react-navigation/stack";
 
+export interface Cinema{
+  geometry: {
+    coordinates: [number, number];
+  };
+  properties: {
+    name: string;
+    address_line1?: string;
+    place_id: string;
+  };
+}
+
 export type searchItem = {
   id: number;
   title?: string;
@@ -54,6 +65,7 @@ export type TabParamList = {
   HomeTab: undefined;
   SearchTab: undefined;
   FavoritesTab: undefined;
+  CinemaTab: undefined;
 };
 
 export type DrawerParamList = {

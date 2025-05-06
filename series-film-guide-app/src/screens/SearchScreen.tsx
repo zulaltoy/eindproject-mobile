@@ -1,15 +1,45 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, Text, View, Image, TouchableOpacity, TextInput, FlatList } from 'react-native'
 import { HomeStackParamList, searchItem } from '../navigation/types';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { searchMoviesAndSeries } from '../api/tmdb';
+import { useDispatch, useSelector } from 'react-redux';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { RootState } from '../../store/store';
+import { addToFavorites, removeFromFavorites } from '../../store/favorites/slice';
 
 
 const SearchScreen = () => {
   const [searchText, setSearchText] = useState("");
   const [searchResults, setSearchResults] = useState<searchItem[]>([]);
   const navigation = useNavigation<StackNavigationProp<HomeStackParamList>>();
+
+  const dispatch = useDispatch();
+  const favorites = useSelector((state: RootState) => state.favorites.items);
+
+  const isFavorite = (item: searchItem) => {
+    return favorites.some((favorite) => favorite.id === item.id);
+  };
+
+  const handleAddToFavorites = (item: searchItem) => {
+    if(item.media_type === 'movie' && item.title && item.poster_path) {
+      dispatch(addToFavorites({ id: item.id, title: item.title, poster_path: item.poster_path, vote_average: item.vote_average}));
+    } else if(item.media_type === 'tv' && item.name && item.poster_path) {
+      dispatch(addToFavorites({ id: item.id, name: item.name, poster_path: item.poster_path, vote_average: item.vote_average}));
+    }else{
+      console.error("Invalid item data", item);
+    }
+  ;}
+
+
+  const toggleFavorite = (item: searchItem) => {
+    if (isFavorite(item)) {
+      dispatch(removeFromFavorites(item.id));
+    } else {
+      handleAddToFavorites(item);
+    }
+  };
 
   const handleSearch = async (text: string) => {
     setSearchText(text);
@@ -35,23 +65,39 @@ const SearchScreen = () => {
   };
 
   const renderItem = ({ item }: { item: searchItem }) => (
-    <TouchableOpacity style={styles.itemContainer} onPress={() => handleItemPress(item)}>
+    <TouchableOpacity
+    onPress={() => handleItemPress(item)}
+    style={styles.cardContainer}
+  >
+    <View style={styles.posterContainer}>
       <Image
-        source={{
-          uri: item.poster_path
-            ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
-            : "https://via.placeholder.com/100x150?text=No+Image",
+        source={{ 
+          uri: item.poster_path 
+            ? `https://image.tmdb.org/t/p/w200${item.poster_path}`
+            : "https://via.placeholder.com/100x150?text=No+Image" 
         }}
         style={styles.poster}
       />
-      <View style={styles.info}>
-        <Text style={styles.title}>{item.title || item.name}</Text>
-        <Text style={styles.subtitle}>
-          {item.media_type === "movie" ? "Movie" : "Series"} • ⭐ {item.vote_average}
-        </Text>
-      </View>
-    </TouchableOpacity>
+
+      <TouchableOpacity
+        onPress={() => toggleFavorite(item)}
+        style={styles.favoriteIcon}
+      >
+        <MaterialCommunityIcons
+          name={isFavorite(item) ? "heart" : "heart-outline"}
+          size={24}
+          color="tomato"
+        />
+      </TouchableOpacity>
+    </View>
+
+    <Text style={styles.title}>
+      {item.media_type === "movie" ? item.title : item.name}
+    </Text>
+    <Text style={styles.subtitle}>⭐ {item.vote_average}</Text>
+  </TouchableOpacity>
   );
+  
   return (
     <View style={styles.container}>
       <TextInput placeholder="Search for a movie or series"
@@ -86,28 +132,37 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     marginBottom: 15,
   },
-  itemContainer: {
-    flexDirection: "row",
-    marginBottom: 12,
+  cardContainer: {
+    marginBottom: 20,
+    alignItems: 'center',
+  },
+  posterContainer: {
+    position: 'relative',
   },
   poster: {
-    width: 100,
-    height: 150,
-    borderRadius: 8,
+    width: 120,
+    height: 180,
+    borderRadius: 12,
     backgroundColor: "#eee",
   },
-  info: {
-    marginLeft: 12,
-    flex: 1,
-    justifyContent: "center",
+  favoriteIcon: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: 'rgba(255,255,255,0.7)',
+    borderRadius: 20,
+    padding: 4,
   },
   title: {
     fontSize: 16,
-    fontWeight: "bold",
+    fontWeight: 'bold',
+    marginTop: 8,
+    textAlign: 'center',
   },
   subtitle: {
     fontSize: 14,
-    color: "gray",
+    color: 'gray',
+    textAlign: 'center',
     marginTop: 4,
   },
 });
