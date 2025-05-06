@@ -25,7 +25,8 @@
       "favicon": "./assets/favicon.png"
     },
     "extra": {
-      "tmdbApiKey": "d2c1a205afb12cc4e989a93a9d333c46"
+      "tmdbApiKey": "d2c1a205afb12cc4e989a93a9d333c46",
+      "geoapifyApiKey":"0cd1176c700c45069356e84b174c4eae"
     },
     "plugins": [
       "expo-font"
