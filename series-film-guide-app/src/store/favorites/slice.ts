@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { Movie, searchItem, Series } from "../../src/navigation/types";
+import { Movie, searchItem, Series } from "../../navigation/types";
 
 
 type FavoriteItem = Movie | Series;
@@ -12,9 +12,9 @@ const initialState: FavoritesState = {
   items: [],
 };
 
-const slice = createSlice({
+const FavoritesSlice = createSlice({
   name: "favorites",
-  initialState,
+  initialState: initialState,
   reducers: {
     addToFavorites: (state, action: PayloadAction<FavoriteItem>) => {
       const isExist = state.items.some(fav=> fav.id === action.payload.id);
@@ -32,5 +32,5 @@ const slice = createSlice({
   }
 });
 
-export const { addToFavorites, removeFromFavorites } = slice.actions;
-export default slice.reducer;
+export const {addToFavorites, removeFromFavorites } = FavoritesSlice.actions;
+export default FavoritesSlice.reducer;

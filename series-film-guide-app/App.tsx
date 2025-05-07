@@ -7,7 +7,8 @@ import 'react-native-gesture-handler';
 import { useFonts, Felipa_400Regular } from '@expo-google-fonts/felipa';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider } from 'react-redux';
-import { store } from './store/store';
+import { persistedStore, store } from './src/store/store';
+import { PersistGate } from 'redux-persist/integration/react';
 
 
 const queryClient = new QueryClient();
@@ -27,11 +28,13 @@ export default function App() {
   }
   return (
     <Provider store={store}>
+      <PersistGate persistor={persistedStore}>
     <QueryClientProvider client={queryClient}>
     <NavigationContainer>
       <DrawerNavigator />
     </NavigationContainer>
     </QueryClientProvider>
+    </PersistGate>
     </Provider>
   );
 }
