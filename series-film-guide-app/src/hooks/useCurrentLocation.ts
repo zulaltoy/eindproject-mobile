@@ -6,10 +6,13 @@ import { Alert } from "react-native";
 
 export const useCurrentLocation = () => {
  const [location, setLocation] = useState<Location.LocationObject | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+ const [liveLocation, setLiveLocation] = useState<Location.LocationObject | null>(null);
+ const [loading, setLoading] = useState(true);
+ const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
+
+        let subscription: Location.LocationSubscription | null = null;
 
         (async () => {
             try{
@@ -23,6 +26,18 @@ export const useCurrentLocation = () => {
 
             const currentLocation = await Location.getCurrentPositionAsync({});
             setLocation(currentLocation);
+
+            subscription = await Location.watchPositionAsync(
+                {
+                    accuracy: Location.Accuracy.High,
+                    timeInterval: 3000,
+                    distanceInterval: 4,
+                },
+                (newLocation) => {
+                    setLiveLocation(newLocation);
+                }
+            );
+
         }catch(error){
             console.error("Error fetching location", error);
             setError("Error fetching location. Please try again.");
@@ -32,6 +47,11 @@ export const useCurrentLocation = () => {
             setLoading(false);
         }
         })();
+
+        return () => {
+            subscription?.remove();
+        };
+
     }, []);
-    return { location, loading, error };
+    return { liveLocation,location, loading, error };
 }

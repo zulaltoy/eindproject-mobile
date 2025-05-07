@@ -15,8 +15,8 @@ import { FlatList } from "react-native-gesture-handler";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import TitleText from "../components/titleText";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../../store/store";
-import { addToFavorites, removeFromFavorites } from "../../store/favorites/slice";
+import { RootState } from "../store/store";
+import { addToFavorites, removeFromFavorites } from "../store/favorites/slice";
 
 type HomeScreenNavigationProp = StackNavigationProp<
   HomeStackParamList,
@@ -177,107 +177,6 @@ const HomeScreen = () => {
   );
 };
 
-  // const renderMovieItem=(item:Movie )=>(
-  //   <TouchableOpacity
-  //   style={{marginRight: 10 ,width: 120}}
-  //     onPress={() =>
-  //       navigation.navigate("MovieDetail", 
-  //         { url:`https://www.themoviedb.org/movie/${item.id}`,})
-  //     }
-  //   >
-  //     <Image
-  //       source={{
-  //         uri: `https://image.tmdb.org/t/p/w500${item.poster_path}`
-  //       }}
-  //       style={{width: 120, height: 180, borderRadius: 10 ,marginBottom: 5}}
-        
-  //     />
-  //     <Text style={{
-  //         fontSize: 14,
-  //         fontWeight: 'bold',
-  //       }}
-  //       numberOfLines={1}>{item.title}</Text>
-  //     <Text style={{ fontSize: 12, color: 'gray' }}>⭐ {item.vote_average}</Text>
-  //   </TouchableOpacity>
-  // );
-  // const renderSeriesItem=(item:Series )=>(
-  //   <TouchableOpacity
-  //   style={{marginRight: 10 ,width: 120}}
-  //     onPress={() =>
-  //       navigation.navigate("SeriesDetail", 
-  //         { url:`https://www.themoviedb.org/movie/${item.id}`, })
-  //     }
-  //   >
-  //     <Image
-  //       source={{
-  //         uri: `https://image.tmdb.org/t/p/w500${item.poster_path}`
-  //       }}
-  //       style={{width: 120, height: 180, borderRadius: 10 ,marginBottom: 5}}
-        
-  //     />
-  //     <Text style={{
-  //         fontSize: 14,
-  //         fontWeight: 'bold',
-  //       }}
-  //       numberOfLines={1}>{item.name}</Text>
-  //     <Text style={{ fontSize: 12, color: 'gray' }}>⭐ {item.vote_average}</Text>
-  //   </TouchableOpacity>
-  // );
-
-//   return (
-//     <View style={{ flex: 1, paddingTop: 10, backgroundColor: '#fff' }}>
-
-//       <View
-//         style={{
-//           flexDirection: 'row',
-//           alignItems: 'center',
-//           marginLeft: 15,
-//           marginBottom: 5,
-//           marginTop: 15,
-//           gap: 8,
-//         }}
-//       >
-//         <MaterialCommunityIcons name="movie-open" size={24} color="tomato" />
-//         <TitleText style={{ fontSize: 22 }}>Popular Movies</TitleText>
-//       </View>
-
-      
-//       <FlatList
-//         horizontal
-//         data={movies}
-//         renderItem={({ item }) => renderMovieItem(item)}
-//         keyExtractor={(item) => item.id.toString()}
-//         showsHorizontalScrollIndicator={false}
-//         contentContainerStyle={{ paddingLeft: 10, paddingBottom: 10 }}
-//       />
-
-      
-//       <View
-//         style={{
-//           flexDirection: 'row',
-//           alignItems: 'center',
-//           marginLeft: 15,
-//           marginBottom: 5,
-//           marginTop: 15,
-//           gap: 8,
-//         }}
-//       >
-//         <MaterialCommunityIcons name="television-play" size={24} color="dodgerblue" />
-//         <TitleText style={{ fontSize: 22}}>Popular Series</TitleText>
-//       </View>
-
-      
-//       <FlatList
-//         horizontal
-//         data={series}
-//         renderItem={({ item }) => renderSeriesItem(item)}
-//         keyExtractor={(item) => item.id.toString()}
-//         showsHorizontalScrollIndicator={false}
-//         contentContainerStyle={{ paddingLeft: 10, paddingBottom: 10 }}
-//       />
-//     </View>
-//   );
-// };
 
 export default HomeScreen;
 

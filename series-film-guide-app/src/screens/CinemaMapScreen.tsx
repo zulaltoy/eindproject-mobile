@@ -7,26 +7,36 @@ import { useQuery } from '@tanstack/react-query';
 import { Cinema } from '../navigation/types';
 
 const CinemaMapScreen = () => {
-  const { location, loading, error } = useCurrentLocation();
+  const { liveLocation,location, loading, error } = useCurrentLocation();
+
   const mapRef = useRef<MapView>(null);
+
+  const currentLoc = liveLocation ?? location;
 
   const { data: cinemas, isLoading } = useQuery<Cinema[]>({
     queryKey: ['cinemas', location],
-    queryFn: () =>
-      fetchNearbyCinemas(location!.coords.latitude, location!.coords.longitude),
-    enabled: !!location,
+    queryFn: () => {
+
+      if (!location) throw new Error("Location is not available yet");
+
+      return fetchNearbyCinemas(location.coords.latitude, location.coords.longitude);
+    }
   });
 
   useEffect(() => {
-    if (location) {
+   
+    if (currentLoc) {
       mapRef.current?.animateToRegion({
-        latitude: location.coords.latitude,
-        longitude: location.coords.longitude,
+        latitude: currentLoc.coords.latitude,
+        longitude: currentLoc.coords.longitude,
         latitudeDelta: 0.01,
         longitudeDelta: 0.01,
       });
     }
-  }, [location]);
+  }, [currentLoc]);
+
+  console.log('Current Location:', currentLoc);
+
 
   if (isLoading || loading) {
     return (
@@ -46,30 +56,36 @@ const CinemaMapScreen = () => {
 
   return (
     <View style={{ flex: 1 }}>
-      {location && (
+      {currentLoc && cinemas && (
         <MapView
           ref={mapRef}
           style={{ flex: 1 }}
           showsUserLocation
+          showsMyLocationButton
           provider={PROVIDER_GOOGLE}
           initialRegion={{
-            latitude: location.coords.latitude,
-            longitude: location.coords.longitude,
-            latitudeDelta: 0.01,
-            longitudeDelta: 0.01,
+            // latitude: currentLoc.coords.latitude,
+            // longitude: currentLoc.coords.longitude,
+            // latitudeDelta: 0.01,
+            // longitudeDelta: 0.01,
+            
+              latitude: 51.05,
+              latitudeDelta: 0.45,
+              longitude: 3.7304,
+              longitudeDelta: 0.5,
           }}
         >
-          {cinemas?.map((cinema: Cinema) => (
-            <Marker
-              key={cinema.properties.place_id}
-              coordinate={{
-                latitude: cinema.geometry.coordinates[1],
-                longitude: cinema.geometry.coordinates[0],
-              }}
-              title={cinema.properties.name}
-              pinColor="red"
-            />
-          ))}
+          {cinemas.map((cinema) => {
+            const [lng, lat] = cinema.geometry.coordinates;
+            return (
+              <Marker
+                key={cinema.properties.place_id}
+                coordinate={{ latitude: lat, longitude: lng }}
+                title={cinema.properties.name}
+                pinColor="red"
+              />
+            );
+          })}
         </MapView>
       )}
     </View>

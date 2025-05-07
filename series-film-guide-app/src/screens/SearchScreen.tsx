@@ -6,8 +6,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { searchMoviesAndSeries } from '../api/tmdb';
 import { useDispatch, useSelector } from 'react-redux';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { RootState } from '../../store/store';
-import { addToFavorites, removeFromFavorites } from '../../store/favorites/slice';
+import { RootState } from '../store/store';
+import { addToFavorites, removeFromFavorites } from '../store/favorites/slice';
 
 
 const SearchScreen = () => {

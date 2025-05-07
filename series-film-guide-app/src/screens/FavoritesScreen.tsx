@@ -1,7 +1,7 @@
 import { View, Text, FlatList } from 'react-native'
 import React from 'react'
 import {  useAppSelector } from '../hooks/redux'
-import { RootState } from '../../store/store';
+import { RootState } from '../store/store';
 import TitleText from '../components/titleText';
 
 const FavoritesScreen = () => {
