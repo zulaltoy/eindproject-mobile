@@ -18,8 +18,8 @@ export default titleText;
 
 const styles = StyleSheet.create({
     titleText: {
-        fontSize: 22,
+        fontSize: 25,
         fontFamily: 'Felipa_400Regular', 
-        color: '#241d1d',
+        color: '#0a0909',
       },
 })
