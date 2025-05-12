@@ -25,7 +25,10 @@
     "expo-font": "~13.0.4",
     "expo-image-picker": "~16.0.6",
     "expo-location": "~18.0.10",
+    "expo-splash-screen": "~0.29.24",
     "expo-status-bar": "~2.0.1",
+    "firebase": "^11.7.1",
+    "formik": "^2.4.6",
     "react": "18.3.1",
     "react-native": "0.76.9",
     "react-native-gesture-handler": "~2.20.2",
@@ -38,7 +41,8 @@
     "redux": "^5.0.1",
     "redux-persist": "^6.0.0",
     "redux-thunk": "^3.1.0",
-    "uuid": "^11.1.0"
+    "uuid": "^11.1.0",
+    "yup": "^1.6.1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
