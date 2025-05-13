@@ -4,6 +4,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from "react-native";
 import React from "react";
@@ -14,6 +15,11 @@ import {
   signInWithEmailAndPassword
 } from "firebase/auth";
 import CustomButton from "../components/CustomButton";
+import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { AuthStackParamList } from "../navigation/types";
+
+type AuthStackNavigation  = StackNavigationProp<AuthStackParamList,'login'>;
 
 const validationSchema = Yup.object().shape({
 
@@ -21,7 +27,9 @@ const validationSchema = Yup.object().shape({
   password: Yup.string().required("Password is required"),
 });
 
-const RegisterScreen = () => {
+const LoginScreen = () => {
+  const navigation = useNavigation<AuthStackNavigation>();
+
   const {
     values,
     errors,
@@ -51,18 +59,11 @@ const RegisterScreen = () => {
     validationSchema,
   });
 
-  return (
-    <View
-      style={{
-        flex: 1,
-        padding: 20,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Text style={{ fontSize: 24, fontWeight: "bold" }}>Log in</Text>
-    
-        <TextInput
+   return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Log in</Text>
+
+      <TextInput
         placeholder="Email"
         value={values.email}
         onChangeText={handleChange("email")}
@@ -72,40 +73,59 @@ const RegisterScreen = () => {
         returnKeyType="next"
         keyboardType="email-address"
         autoComplete={Platform.OS === "android" ? "email" : "address-line1"}
-        style={{
-          width: "100%",
-          borderWidth: 1,
-          borderColor: "#ccc",
-          padding: 10,
-          marginVertical: 5,
-        }}
-        />
-        {errors.email ? <Text style={{ color: "red" }}>{errors.email}</Text> : null}
-        <TextInput
+        style={styles.input}
+      />
+      {errors.email ? <Text style={styles.error}>{errors.email}</Text> : null}
+
+      <TextInput
         placeholder="Password"
         value={values.password}
         autoComplete="password"
         secureTextEntry
         onBlur={handleBlur("password")}
-        onChangeText={(text)=>{
-            setFieldValue("password", text);
-        }}
-          style={{
-          width: "100%",
-          borderWidth: 1,
-          borderColor: "#ccc",
-          padding: 10,
-          marginVertical: 5,
-        }}
-        />
-        <CustomButton
-          title="Register"
-          onPress={()=> handleSubmit()}
-        />
+        onChangeText={(text) => setFieldValue("password", text)}
+        style={styles.input}
+      />
+      {errors.password ? <Text style={styles.error}>{errors.password}</Text> : null}
 
+      <CustomButton title="Log in" onPress={() => handleSubmit()} />
+
+      {/* ✅ Register butonu */}
+      <TouchableOpacity onPress={() => navigation.navigate("register")}>
+        <Text style={styles.linkText}>Don't have an account? Register here</Text>
+      </TouchableOpacity>
     </View>
   );
 };
-export default RegisterScreen;
 
-const styles = StyleSheet.create({});
+export default LoginScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+  },
+  input: {
+    width: "100%",
+    borderWidth: 1,
+    borderColor: "#ccc",
+    padding: 10,
+    marginVertical: 5,
+    borderRadius: 5,
+  },
+  error: {
+    color: "red",
+    alignSelf: "flex-start",
+  },
+  linkText: {
+    marginTop: 20,
+    color: "blue",
+    textDecorationLine: "underline",
+  },
+});

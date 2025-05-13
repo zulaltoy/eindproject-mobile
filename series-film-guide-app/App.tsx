@@ -39,7 +39,8 @@ export default function App() {
       unsubscribe = onAuthStateChanged(auth, (user) => {
         console.log("current user :", user);
         SplashScreen.hideAsync();
-        setIsLoggedIn(!!user);
+        //setIsLoggedIn(!!user);
+        setIsLoggedIn((prevValue) => !prevValue);
       });
     }
     return () => {

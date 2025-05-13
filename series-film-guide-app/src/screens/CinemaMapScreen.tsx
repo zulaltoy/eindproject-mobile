@@ -2,7 +2,7 @@ import { View, Text } from 'react-native';
 import React, { useEffect, useRef } from 'react';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useCurrentLocation } from '../hooks/useCurrentLocation';
-import { fetchNearbyCinemas } from '../api/geoapifey';
+import { fetchNearbyCinemas } from '../api/geoapify';
 import { useQuery } from '@tanstack/react-query';
 import { Cinema } from '../navigation/types';
 

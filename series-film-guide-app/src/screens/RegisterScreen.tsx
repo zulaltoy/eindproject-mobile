@@ -16,6 +16,9 @@ import {
   updateProfile,
 } from "firebase/auth";
 import CustomButton from "../components/CustomButton";
+import { useNavigation } from "@react-navigation/native";
+import { DrawerParamList } from "../navigation/types";
+import { DrawerNavigationProp } from "@react-navigation/drawer";
 
 const validationSchema = Yup.object().shape({
   firstName: Yup.string().required("First name is required"),
@@ -25,6 +28,9 @@ const validationSchema = Yup.object().shape({
 });
 
 const RegisterScreen = () => {
+
+  const navigation = useNavigation<DrawerNavigationProp<DrawerParamList>>();
+
   const {
     values,
     errors,
@@ -50,6 +56,8 @@ const RegisterScreen = () => {
         await updateProfile(userDetails.user, {
           displayName: `${values.firstName} ${values.lastName}`,
         });
+
+        navigation.navigate("MainTabs");
       } catch (error) {
         console.log("Error creating user: ", error);
       }
@@ -67,7 +75,7 @@ const RegisterScreen = () => {
       }}
     >
         <Text style={{fontSize:20,fontWeight:"bold"}}>
-            {auth.currentUser ? "Logged in" : "Not logged in"}
+           
         </Text>
       <Text style={{ fontSize: 24, fontWeight: "bold" }}>Register</Text>
       <TextInput
