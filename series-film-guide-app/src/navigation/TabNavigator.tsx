@@ -7,8 +7,9 @@ import FavoritesScreen from "../screens/FavoritesScreen";
 import HomeStackNavigator from "./HomeStackNavigator";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import CinemaMapScreen from "../screens/CinemaMapScreen";
+import { TabParamList } from "./types";
 
-const Tab = createBottomTabNavigator();
+const Tab = createBottomTabNavigator<TabParamList>();
 
 const TabNavigator = () => {
   return (
@@ -18,7 +19,7 @@ const TabNavigator = () => {
       })}
     >
       <Tab.Screen
-        name="Home"
+        name="HomeTab"
         component={HomeStackNavigator}
         options={{
           headerShown: false,
@@ -27,20 +28,20 @@ const TabNavigator = () => {
           ),
         }}
       />
-      <Tab.Screen name="Search" component={SearchScreen} options={{
+      <Tab.Screen name="SearchTab" component={SearchScreen} options={{
         headerShown: false,
         tabBarIcon: ({ color, size }) => (
         
           <MaterialCommunityIcons name="magnify" color={color} size={size} />
         ),
       }}/>
-      <Tab.Screen name="Favorites" component={FavoritesScreen} options={{
+      <Tab.Screen name="FavoritesTab" component={FavoritesScreen} options={{
         headerShown: false,
         tabBarIcon: ({ color, size }) => (
           <MaterialCommunityIcons name="heart" color={color} size={size} />
         ),
       }} />
-       <Tab.Screen name="Nearby Cinemas" component={CinemaMapScreen} options={{
+       <Tab.Screen name="CinemaTab" component={CinemaMapScreen} options={{
         headerShown: false,
         tabBarIcon: ({ color, size }) => (
           <MaterialCommunityIcons name="map" color={color} size={size} />

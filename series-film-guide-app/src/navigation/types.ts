@@ -2,6 +2,10 @@ import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import { DrawerScreenProps } from "@react-navigation/drawer";
 import { StackScreenProps } from "@react-navigation/stack";
 
+export type AuthStackParamList={
+  login: undefined;
+  register:undefined;
+}
 export interface Cinema{
   geometry: {
     coordinates: [number, number];
