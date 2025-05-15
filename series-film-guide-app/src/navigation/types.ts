@@ -2,6 +2,14 @@ import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import { DrawerScreenProps } from "@react-navigation/drawer";
 import { StackScreenProps } from "@react-navigation/stack";
 
+export type FavoriteItem = {
+  id: number;
+  title?: string;
+  name?:string;
+  poster_path?: string;
+  vote_average: number;
+  mediaType: 'movie' | 'tv';
+}
 export type AuthStackParamList={
   login: undefined;
   register:undefined;
@@ -21,7 +29,7 @@ export type searchItem = {
   id: number;
   title?: string;
   name?: string;
-  poster_path: string | null;
+  poster_path?: string | null;
   vote_average: number;
   media_type: "movie" | "tv";
 };

@@ -9,7 +9,7 @@ import {
 import React from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { auth } from "../config/fireBase";
+import { auth } from "../firebase/fireBaseConfig";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -57,7 +57,7 @@ const RegisterScreen = () => {
           displayName: `${values.firstName} ${values.lastName}`,
         });
 
-        navigation.navigate("MainTabs");
+        //navigation.navigate("MainTabs");
       } catch (error) {
         console.log("Error creating user: ", error);
       }

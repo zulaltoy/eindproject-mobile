@@ -6,28 +6,31 @@ import DrawerNavigator from "./src/navigation/DrawerNavigator";
 import "react-native-gesture-handler";
 import { useFonts, Felipa_400Regular } from "@expo-google-fonts/felipa";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Provider } from "react-redux";
-import { persistedStore, store } from "./src/store/store";
+import { Provider, useDispatch, useSelector } from "react-redux";
+import { persistedStore, RootState, store } from "./src/store/store";
 import { PersistGate } from "redux-persist/integration/react";
 import { useForegroundPermissions } from "expo-location";
-import { auth } from "./src/config/fireBase";
+import { auth } from "./src/firebase/fireBaseConfig";
 import { onAuthStateChanged, Unsubscribe } from "firebase/auth";
 import * as SplashScreen from "expo-splash-screen";
 import AuthStackNavigator from "./src/navigation/AuthStackNavigator";
+import { clearUser, setUser } from "./src/store/user/slice";
 
 const queryClient = new QueryClient();
 
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
+  const dispatch =useDispatch();
+  const user = useSelector((state:RootState)=> state.user.currentUser);
+const [fontsLoaded, fontError] = useFonts({
+    Felipa_400Regular,
+  });
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
+
   const [locationStatus, requestLocationPermission] =
     useForegroundPermissions();
 
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
-
-  const [fontsLoaded, fontError] = useFonts({
-    Felipa_400Regular,
-  });
 
   useEffect(() => {
     requestLocationPermission();
@@ -40,7 +43,13 @@ export default function App() {
         console.log("current user :", user);
         SplashScreen.hideAsync();
         //setIsLoggedIn(!!user);
-        setIsLoggedIn((prevValue) => !prevValue);
+        if(user){
+          dispatch(setUser(user));
+          setIsLoggedIn(true)
+        }else{
+          dispatch(clearUser());
+          setIsLoggedIn(false);
+        }
       });
     }
     return () => {
@@ -64,7 +73,7 @@ export default function App() {
       <PersistGate persistor={persistedStore}>
         <QueryClientProvider client={queryClient}>
           <NavigationContainer>
-            {auth.currentUser ? ( <DrawerNavigator /> ) : ( <AuthStackNavigator />)}
+            {user ? ( <DrawerNavigator /> ) : ( <AuthStackNavigator />)}
           </NavigationContainer>
         </QueryClientProvider>
       </PersistGate>
