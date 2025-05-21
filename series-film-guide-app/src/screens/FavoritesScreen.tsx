@@ -1,45 +1,47 @@
-import { View, Text, FlatList } from 'react-native'
-import React from 'react'
-import {  useAppSelector } from '../hooks/redux'
+import React, { useEffect } from 'react';
+import { View, Text, FlatList } from 'react-native';
+import { useAppDispatch, useAppSelector } from '../hooks/redux';
 import { RootState } from '../store/store';
 import TitleText from '../components/titleText';
+import { fetchFavoritesFromFirestore } from '../store/favorites/slice';
 
 const FavoritesScreen = () => {
-  const favorites = useAppSelector((state:RootState) => state.favorites.items);
+  const dispatch = useAppDispatch();
+  const favorites = useAppSelector((state: RootState) => state.favorites.items);
 
-  const MovieFavs = favorites.filter((item) => 'title' in item);
-  const SeriesFavs = favorites.filter((item) => 'name' in item);
+  useEffect(() => {
+    dispatch(fetchFavoritesFromFirestore());
+  }, [dispatch]);
 
-  const renderItem = ({ item }: { item: any }) => {
-    return (
-      <View>
-        <Text>{'title' in item ? item.title : item.name}</Text>
-      </View>
-    );
-  };
+  const movieFavs = favorites.filter((item) => 'title' in item);
+  const seriesFavs = favorites.filter((item) => 'name' in item);
+
+  const renderFavoriteItem = ({ item }: { item: any }) => (
+    <View>
+      <Text>{'title' in item ? item.title : item.name}</Text>
+    </View>
+  );
 
   return (
     <View>
-      <TitleText style={{fontSize:25 ,padding:10, alignItems: 'center'}}>Favorite Movies</TitleText>
+      <TitleText style={{ fontSize: 25, padding: 10, alignItems: 'center' }}>
+        Favorite Movies
+      </TitleText>
       <FlatList
-        data={MovieFavs }
+        data={movieFavs}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => (
-          <View>
-            <Text>{ item.title}</Text>
-          </View>
-        )}/>
-        <TitleText style={{fontSize:25 ,padding:10, alignItems: 'center'}}>Favorite Series</TitleText>
+        renderItem={renderFavoriteItem}
+      />
+      <TitleText style={{ fontSize: 25, padding: 10, alignItems: 'center' }}>
+        Favorite Series
+      </TitleText>
       <FlatList
-        data={SeriesFavs }
+        data={seriesFavs}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => (
-          <View>
-            <Text>{ item.name}</Text>
-          </View>
-        )}/>
+        renderItem={renderFavoriteItem}
+      />
     </View>
-  )
-}
+  );
+};
 
-export default FavoritesScreen
+export default FavoritesScreen;
