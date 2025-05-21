@@ -7,7 +7,8 @@ import { searchMoviesAndSeries } from '../api/tmdb';
 import { useDispatch, useSelector } from 'react-redux';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { RootState } from '../store/store';
-import { addToFavorites, removeFromFavorites } from '../store/favorites/slice';
+import { addFavoriteToFirestore, removeFavoriteFromFirestore } from '../store/favorites/slice';
+import { useAppDispatch } from '../hooks/redux';
 
 
 const SearchScreen = () => {
@@ -15,7 +16,7 @@ const SearchScreen = () => {
   const [searchResults, setSearchResults] = useState<searchItem[]>([]);
   const navigation = useNavigation<StackNavigationProp<HomeStackParamList>>();
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const favorites = useSelector((state: RootState) => state.favorites.items);
 
   const isFavorite = (item: searchItem) => {
@@ -24,9 +25,9 @@ const SearchScreen = () => {
 
   const handleAddToFavorites = (item: searchItem) => {
     if(item.media_type === 'movie' && item.title && item.poster_path) {
-      dispatch(addToFavorites({ id: item.id, title: item.title, poster_path: item.poster_path, vote_average: item.vote_average}));
+      dispatch(addFavoriteToFirestore({ id: item.id, title: item.title, poster_path: item.poster_path, vote_average: item.vote_average}));
     } else if(item.media_type === 'tv' && item.name && item.poster_path) {
-      dispatch(addToFavorites({ id: item.id, name: item.name, poster_path: item.poster_path, vote_average: item.vote_average}));
+      dispatch(addFavoriteToFirestore({ id: item.id, name: item.name, poster_path: item.poster_path, vote_average: item.vote_average}));
     }else{
       console.error("Invalid item data", item);
     }
@@ -35,7 +36,7 @@ const SearchScreen = () => {
 
   const toggleFavorite = (item: searchItem) => {
     if (isFavorite(item)) {
-      dispatch(removeFromFavorites(item.id));
+      dispatch(removeFavoriteFromFirestore(item.id));
     } else {
       handleAddToFavorites(item);
     }
