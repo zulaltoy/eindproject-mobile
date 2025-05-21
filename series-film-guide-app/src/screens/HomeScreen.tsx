@@ -16,7 +16,8 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import TitleText from "../components/titleText";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store/store";
-import { addToFavorites, removeFromFavorites } from "../store/favorites/slice";
+import { addFavoriteToFirestore, removeFavoriteFromFirestore } from "../store/favorites/slice";
+import { useAppDispatch } from "../hooks/redux";
 
 type HomeScreenNavigationProp = StackNavigationProp<
   HomeStackParamList,
@@ -29,7 +30,7 @@ const HomeScreen = () => {
   const [loading, setLoading] = useState(true);
   const navigation = useNavigation<HomeScreenNavigationProp>();
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const favorites = useSelector((state: RootState) => state.favorites.items);
 
 
@@ -55,9 +56,9 @@ const HomeScreen = () => {
 
   const toggleFavorite = (item: Movie | Series) => {
     if(isFavorite(item)) {
-      dispatch(removeFromFavorites(item.id));
+      dispatch(removeFavoriteFromFirestore(item.id));
     } else {
-      dispatch(addToFavorites(item));
+      dispatch(addFavoriteToFirestore(item));
     }
   };
 

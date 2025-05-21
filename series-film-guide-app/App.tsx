@@ -38,9 +38,11 @@ export default function App() {
     if (fontsLoaded) {
       unsubscribe = onAuthStateChanged(auth, (user) => {
         console.log("current user :", user);
-        SplashScreen.hideAsync();
         //setIsLoggedIn(!!user);
-        setIsLoggedIn((prevValue) => !prevValue);
+        //setIsLoggedIn((prevValue) => !prevValue);
+        setIsLoggedIn(user !== null);
+        SplashScreen.hideAsync();
+
       });
     }
     return () => {
@@ -64,7 +66,7 @@ export default function App() {
       <PersistGate persistor={persistedStore}>
         <QueryClientProvider client={queryClient}>
           <NavigationContainer>
-            {auth.currentUser ? ( <DrawerNavigator /> ) : ( <AuthStackNavigator />)}
+            {isLoggedIn ? ( <DrawerNavigator /> ) : ( <AuthStackNavigator />)}
           </NavigationContainer>
         </QueryClientProvider>
       </PersistGate>

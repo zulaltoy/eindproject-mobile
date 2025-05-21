@@ -9,7 +9,7 @@ import {
 import React from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { auth } from "../config/fireBase";
+import { auth, db } from "../config/fireBase";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -19,6 +19,7 @@ import CustomButton from "../components/CustomButton";
 import { useNavigation } from "@react-navigation/native";
 import { DrawerParamList } from "../navigation/types";
 import { DrawerNavigationProp } from "@react-navigation/drawer";
+import { doc, setDoc } from "firebase/firestore";
 
 const validationSchema = Yup.object().shape({
   firstName: Yup.string().required("First name is required"),
@@ -57,7 +58,14 @@ const RegisterScreen = () => {
           displayName: `${values.firstName} ${values.lastName}`,
         });
 
-        navigation.navigate("MainTabs");
+        await setDoc(doc(db,"users",userDetails.user.uid),{
+          email: values.email,
+          firstName: values.firstName,
+          lastName: values.lastName,
+          favorites:[],
+        });
+
+        //navigation.navigate("MainTabs");
       } catch (error) {
         console.log("Error creating user: ", error);
       }
