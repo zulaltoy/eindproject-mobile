@@ -14,7 +14,7 @@ import { fetchPopularMovies, fetchPopularSeries } from "../api/tmdb";
 import { FlatList } from "react-native-gesture-handler";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import TitleText from "../components/titleText";
-import { useDispatch, useSelector } from "react-redux";
+import {  useSelector } from "react-redux";
 import { RootState } from "../store/store";
 import { addFavoriteToFirestore, removeFavoriteFromFirestore } from "../store/favorites/slice";
 import { useAppDispatch } from "../hooks/redux";
