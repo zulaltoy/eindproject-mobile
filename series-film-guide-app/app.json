@@ -27,10 +27,18 @@
     },
     "extra": {
       "tmdbApiKey": "d2c1a205afb12cc4e989a93a9d333c46",
-      "geoapifyApiKey":"0cd1176c700c45069356e84b174c4eae"
+      "geoapifyApiKey":"ffe7dd025bbe4a6d925327f3c761ddc5"
     },
     "plugins": [
-      "expo-font"
+      "expo-font",
+      [
+        "expo-media-library",
+        {
+         "photosPermission": "Allow $(PRODUCT_NAME) to access your photos.",
+          "savePhotosPermission": "Allow $(PRODUCT_NAME) to save photos.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ]
     ]
   }
 }

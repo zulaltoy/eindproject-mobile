@@ -4,7 +4,9 @@ import Constants from "expo-constants";
 const GEOAPIFY_API_KEY = Constants.expoConfig!.extra!.geoapifyApiKey;
 
 export const fetchNearbyCinemas = async (latitude: number, longitude: number) => {
-    const url = `https://api.geoapify.com/v2/places?categories=entertainment.cinema&filter=circle:${longitude},${latitude},5000&limit=10&apiKey=${GEOAPIFY_API_KEY}`;
+    const radius= 5000;
+    const url = `https://api.geoapify.com/v2/places?categories=entertainment.cinema&filter=circle:${longitude},${latitude},${radius}&limit=20&apiKey=${GEOAPIFY_API_KEY}`;
+
     try {
         const response = await axios.get(url);
         console.log("Nearby cinemas response:", response.data);

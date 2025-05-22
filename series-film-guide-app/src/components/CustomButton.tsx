@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     marginVertical: 10,
   },
   primaryButton: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#04a79e',
   },
   secondaryButton: {
     backgroundColor: '#E5E5EA',
