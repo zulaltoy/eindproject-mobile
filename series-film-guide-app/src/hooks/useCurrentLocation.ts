@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import * as Location from "expo-location"; 
 import { Alert } from "react-native";
+import { useLanguage } from "../context/languageContext";
 
 
 
@@ -9,6 +10,7 @@ export const useCurrentLocation = () => {
  const [liveLocation, setLiveLocation] = useState<Location.LocationObject | null>(null);
  const [loading, setLoading] = useState(true);
  const [error, setError] = useState<string | null>(null);
+ const {language} = useLanguage(); 
 
     useEffect(() => {
 
@@ -18,8 +20,9 @@ export const useCurrentLocation = () => {
             try{
             const { status } = await Location.requestForegroundPermissionsAsync();
             if (status !== "granted") {
-                setError("Permission to access location was denied");
-                Alert.alert("Permission Denied", "Location permission is required.");
+                setError(language === "en" ? "Permission to access location was denied" : "Konum erişim izni reddedildi");
+                Alert.alert(language === "en" ? "Permission Denied" : "İzin Reddedildi",
+                    language === "en" ? "Location permission is required." : "Konum izni gereklidir.");
                 setLoading(false);
                 return;
             }
@@ -39,9 +42,10 @@ export const useCurrentLocation = () => {
             );
 
         }catch(error){
-            console.error("Error fetching location", error);
-            setError("Error fetching location. Please try again.");
-            Alert.alert("Error", "Unable to fetch location. Please try again.");
+            console.error(language === "en" ? "Error fetching location" : "Konum alinirken hata olustu", error);
+            setError(language === "en" ? "Error fetching location " : "Konum alinirken hata olustu");
+            Alert.alert(language === "en" ? "Error" : "Hata",
+                language==="en" ? "Unable to fetch location. Please try again." : "Konum alinamadi. Lütfen tekrar deneyin.");
         }
         finally {
             setLoading(false);

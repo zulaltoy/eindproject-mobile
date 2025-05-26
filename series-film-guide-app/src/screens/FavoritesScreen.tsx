@@ -4,8 +4,10 @@ import { useAppDispatch, useAppSelector } from '../hooks/redux';
 import { RootState } from '../store/store';
 import TitleText from '../components/titleText';
 import { fetchFavoritesFromFirestore } from '../store/favorites/slice';
+import { useLanguage } from '../context/languageContext';
 
 const FavoritesScreen = () => {
+  const {language} = useLanguage();
   const dispatch = useAppDispatch();
   const favorites = useAppSelector((state: RootState) => state.favorites.items);
 
@@ -25,7 +27,7 @@ const FavoritesScreen = () => {
   return (
     <View>
       <TitleText style={{ fontSize: 25, padding: 10, alignItems: 'center' }}>
-        Favorite Movies
+        {language ==="en" ? 'Favorite Movies' : 'Favori Filmler' }
       </TitleText>
       <FlatList
         data={movieFavs}
@@ -33,7 +35,7 @@ const FavoritesScreen = () => {
         renderItem={renderFavoriteItem}
       />
       <TitleText style={{ fontSize: 25, padding: 10, alignItems: 'center' }}>
-        Favorite Series
+      {language ==="en" ? ' Favorite Series' : 'Favori Diziler' }
       </TitleText>
       <FlatList
         data={seriesFavs}

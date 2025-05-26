@@ -14,6 +14,7 @@ import { auth } from "./src/config/fireBase";
 import { onAuthStateChanged, Unsubscribe } from "firebase/auth";
 import * as SplashScreen from "expo-splash-screen";
 import AuthStackNavigator from "./src/navigation/AuthStackNavigator";
+import { LanguageProvider } from "./src/context/languageContext";
 
 const queryClient = new QueryClient();
 
@@ -65,9 +66,11 @@ export default function App() {
     <Provider store={store}>
       <PersistGate persistor={persistedStore}>
         <QueryClientProvider client={queryClient}>
+          <LanguageProvider>
           <NavigationContainer>
             {isLoggedIn ? ( <DrawerNavigator /> ) : ( <AuthStackNavigator />)}
           </NavigationContainer>
+          </LanguageProvider>
         </QueryClientProvider>
       </PersistGate>
     </Provider>
