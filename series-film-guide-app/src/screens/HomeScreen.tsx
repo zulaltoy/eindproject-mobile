@@ -18,6 +18,7 @@ import {  useSelector } from "react-redux";
 import { RootState } from "../store/store";
 import { addFavoriteToFirestore, removeFavoriteFromFirestore } from "../store/favorites/slice";
 import { useAppDispatch } from "../hooks/redux";
+import { useLanguage } from "../context/languageContext";
 
 type HomeScreenNavigationProp = StackNavigationProp<
   HomeStackParamList,
@@ -25,6 +26,7 @@ type HomeScreenNavigationProp = StackNavigationProp<
 >;
 
 const HomeScreen = () => {
+  const {language}= useLanguage();
   const [movies, setMovies] = useState<Movie[]>([]);
   const [series,setSeries] = useState<Series[]>([]);
   const [loading, setLoading] = useState(true);
@@ -140,7 +142,7 @@ const HomeScreen = () => {
         }}
       >
         <MaterialCommunityIcons name="movie-open" size={24} color="tomato" />
-        <TitleText style={{ fontSize: 22 }}>Popular Movies</TitleText>
+        <TitleText style={{ fontSize: 22 }}>{language ==="en" ? "Popular Movies" :"Popüler Filmler"}</TitleText>
       </View>
 
       <FlatList
@@ -163,7 +165,7 @@ const HomeScreen = () => {
         }}
       >
         <MaterialCommunityIcons name="television-play" size={24} color="dodgerblue" />
-        <TitleText style={{ fontSize: 22 }}>Popular Series</TitleText>
+        <TitleText style={{ fontSize: 22 }}>{language ==="en" ? "Popular Series" : "Popüler Diziler"}</TitleText>
       </View>
 
       <FlatList

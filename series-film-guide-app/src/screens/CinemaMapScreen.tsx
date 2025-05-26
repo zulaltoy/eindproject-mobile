@@ -5,19 +5,23 @@ import { useCurrentLocation } from '../hooks/useCurrentLocation';
 import { fetchNearbyCinemas } from '../api/geoapify';
 import { useQuery } from '@tanstack/react-query';
 import { Cinema } from '../navigation/types';
+import { useLanguage } from '../context/languageContext';
 
 const CinemaMapScreen = () => {
+  const {language } = useLanguage();
   const { liveLocation,location, loading, error } = useCurrentLocation();
 
   const mapRef = useRef<MapView>(null);
 
   const currentLoc = liveLocation ?? location;
 
+  
+
   const { data: cinemas, isLoading } = useQuery<Cinema[]>({
     queryKey: ['cinemas', location],
     queryFn: () => {
 
-      if (!location) throw new Error("Location is not available yet");
+      if (!location) throw new Error(language === "en" ? "Location is not available yet" : "Konum henüz mevcut değil");
 
       return fetchNearbyCinemas(location.coords.latitude, location.coords.longitude);
     }

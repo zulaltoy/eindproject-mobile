@@ -7,28 +7,35 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import React from "react";
+import React, { useMemo } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { auth } from "../config/fireBase";
-import {
-  signInWithEmailAndPassword
-} from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import CustomButton from "../components/CustomButton";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { AuthStackParamList } from "../navigation/types";
+import { useLanguage } from "../context/languageContext";
 
-type AuthStackNavigation  = StackNavigationProp<AuthStackParamList,'login'>;
+type AuthStackNavigation = StackNavigationProp<AuthStackParamList, "login">;
 
-const validationSchema = Yup.object().shape({
-
-  email: Yup.string().email("Invalid email").required("Email is required"),
-  password: Yup.string().required("Password is required"),
-});
+// const validationSchema = Yup.object().shape({
+//   email: Yup.string().email("Invalid email").required("Email is required"),
+//   password: Yup.string().required("Password is required"),
+// });
 
 const LoginScreen = () => {
+  const { language ,toggleLanguage} = useLanguage();
   const navigation = useNavigation<AuthStackNavigation>();
+
+   const validationSchema = useMemo(() => {
+    return Yup.object().shape({
+       email: Yup.string().email(language === "en" ? "Invalid email" : "Gecersiz e-posta")
+       .required(language === "en" ? "Email is required" : "E-posta gerekli"),
+        password: Yup.string().required(language === "en" ? "Password is required" : "Şifre gerekli"),
+    });
+  }, [language]);
 
   const {
     values,
@@ -39,7 +46,6 @@ const LoginScreen = () => {
     setFieldValue,
   } = useFormik({
     initialValues: {
-     
       email: "",
       password: "",
     },
@@ -51,7 +57,7 @@ const LoginScreen = () => {
           values.email,
           values.password
         );
-       console.log(userDetails.user)
+        console.log(userDetails.user);
       } catch (error) {
         console.log("Error creating user: ", error);
       }
@@ -59,12 +65,14 @@ const LoginScreen = () => {
     validationSchema,
   });
 
-   return (
+  return (
     <View style={styles.container}>
-      <Text style={styles.title}>Log in</Text>
+      <Text style={styles.title}>
+        {language === "en" ? "Log in" : "Giriş Yap"}
+      </Text>
 
       <TextInput
-        placeholder="Email"
+        placeholder={language === "en" ? "Email" : "E-posta"}
         value={values.email}
         onChangeText={handleChange("email")}
         onBlur={handleBlur("email")}
@@ -78,7 +86,7 @@ const LoginScreen = () => {
       {errors.email ? <Text style={styles.error}>{errors.email}</Text> : null}
 
       <TextInput
-        placeholder="Password"
+        placeholder={language === "en" ? "Password" : "Şifre"}
         value={values.password}
         autoComplete="password"
         secureTextEntry
@@ -86,13 +94,26 @@ const LoginScreen = () => {
         onChangeText={(text) => setFieldValue("password", text)}
         style={styles.input}
       />
-      {errors.password ? <Text style={styles.error}>{errors.password}</Text> : null}
+      {errors.password ? (
+        <Text style={styles.error}>{errors.password}</Text>
+      ) : null}
 
-      <CustomButton title="Log in" onPress={() => handleSubmit()} />
+      <CustomButton
+        title={language === "en" ? "Log in" : "Giriş Yap"}
+        onPress={() => handleSubmit()}
+      />
+      <TouchableOpacity onPress={toggleLanguage}>
+        <Text style={styles.linkText}>
+          {language === "en" ? "Change Language" : "Dili Değiştir"}
+        </Text>
+      </TouchableOpacity>
 
-      {/* ✅ Register butonu */}
       <TouchableOpacity onPress={() => navigation.navigate("register")}>
-        <Text style={styles.linkText}>Don't have an account? Register here</Text>
+        <Text style={styles.linkText}>
+          {language === "en"
+            ? "Don't have an account? Register here"
+            : "Hesabın yok mu? Buradan kayıt ol"}
+        </Text>
       </TouchableOpacity>
     </View>
   );

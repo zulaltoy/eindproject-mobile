@@ -9,9 +9,11 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { RootState } from '../store/store';
 import { addFavoriteToFirestore, removeFavoriteFromFirestore } from '../store/favorites/slice';
 import { useAppDispatch } from '../hooks/redux';
+import { useLanguage } from '../context/languageContext';
 
 
 const SearchScreen = () => {
+  const {language} = useLanguage();
   const [searchText, setSearchText] = useState("");
   const [searchResults, setSearchResults] = useState<searchItem[]>([]);
   const navigation = useNavigation<StackNavigationProp<HomeStackParamList>>();
@@ -101,7 +103,7 @@ const SearchScreen = () => {
   
   return (
     <View style={styles.container}>
-      <TextInput placeholder="Search for a movie or series"
+      <TextInput placeholder={language === 'en' ? "Search for a movie or series" : "Film veya dizi ara"}
       value={searchText}
       onChangeText={handleSearch}
       style={styles.input}
