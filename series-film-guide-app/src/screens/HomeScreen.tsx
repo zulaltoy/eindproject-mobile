@@ -81,7 +81,7 @@ const HomeScreen = () => {
       <TouchableOpacity
         onPress={() =>
           navigation.navigate(type === "movie" ? "MovieDetail" : "SeriesDetail", {
-            url: `https://www.themoviedb.org/${type}/${item.id}`,
+            url: `https://www.themoviedb.org/${type === "series" ? "tv" : "movie"}/${item.id}`,
           })
         }
       >

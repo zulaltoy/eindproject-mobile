@@ -33,7 +33,7 @@ const SearchScreen = () => {
     }else{
       console.error("Invalid item data", item);
     }
-  ;}
+  }
 
 
   const toggleFavorite = (item: searchItem) => {
@@ -59,17 +59,17 @@ const SearchScreen = () => {
     }
   };
 
-  const handleItemPress = (item: searchItem) => {
-    if (item.media_type === 'movie') {
-      navigation.navigate('MovieDetail', { url: `https://www.themoviedb.org/movie/${item.id}` });
-    } else if (item.media_type === 'tv') {
-      navigation.navigate('SeriesDetail', {url: `https://www.themoviedb.org/tv/${item.id}` });
-    }
-  };
+  // const handleItemPress = (item: searchItem) => {
+  //   if (item.media_type === 'movie') {
+  //     navigation.navigate('MovieDetail', { url: `https://www.themoviedb.org/movie/${item.id}` });
+  //   } else if (item.media_type === 'tv') {
+  //     navigation.navigate('SeriesDetail', {url: `https://www.themoviedb.org/tv/${item.id}` });
+  //   }
+  // };
 
   const renderItem = ({ item }: { item: searchItem }) => (
     <TouchableOpacity
-    onPress={() => handleItemPress(item)}
+    onPress={() => toggleFavorite(item)}
     style={styles.cardContainer}
   >
     <View style={styles.posterContainer}>
