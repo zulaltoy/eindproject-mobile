@@ -1,5 +1,5 @@
 import { View, Text } from 'react-native';
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useCurrentLocation } from '../hooks/useCurrentLocation';
 import { fetchNearbyCinemas } from '../api/geoapify';
@@ -8,39 +8,26 @@ import { Cinema } from '../navigation/types';
 import { useLanguage } from '../context/languageContext';
 
 const CinemaMapScreen = () => {
-  const {language } = useLanguage();
-  const { liveLocation,location, loading, error } = useCurrentLocation();
-
+  const { language } = useLanguage();
+  const { location, loading, error } = useCurrentLocation();
   const mapRef = useRef<MapView>(null);
-
-  const currentLoc = liveLocation ?? location;
-
-  
 
   const { data: cinemas, isLoading } = useQuery<Cinema[]>({
     queryKey: ['cinemas', location],
     queryFn: () => {
-
-      if (!location) throw new Error(language === "en" ? "Location is not available yet" : "Konum henüz mevcut değil");
-
-      return fetchNearbyCinemas(location.coords.latitude, location.coords.longitude);
-    }
+      if (!location)
+        throw new Error(
+          language === 'en'
+            ? 'Location is not available yet'
+            : 'Konum henüz mevcut değil'
+        );
+      return fetchNearbyCinemas(
+        location.coords.latitude,
+        location.coords.longitude
+      );
+    },
+    enabled: !!location, 
   });
-
-  useEffect(() => {
-   
-    if (currentLoc) {
-      mapRef.current?.animateToRegion({
-        latitude: currentLoc.coords.latitude,
-        longitude: currentLoc.coords.longitude,
-        latitudeDelta: 0.01,
-        longitudeDelta: 0.01,
-      });
-    }
-  }, [currentLoc]);
-
-  console.log('Current Location:', currentLoc);
-
 
   if (isLoading || loading) {
     return (
@@ -53,45 +40,50 @@ const CinemaMapScreen = () => {
   if (error) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Text>Error fetching location or cinemas: {error}</Text>
+        <Text>{language === "en" ? "Error fetching location or cinemas:" 
+        : "Sinemalara veya konuma erisirken hata oldu :" } {error}</Text>
       </View>
     );
   }
 
   return (
     <View style={{ flex: 1 }}>
-      {currentLoc && cinemas && (
-        <MapView
-          ref={mapRef}
-          style={{ flex: 1 }}
-          showsUserLocation
-          showsMyLocationButton
-          provider={PROVIDER_GOOGLE}
-          initialRegion={{
-            // latitude: currentLoc.coords.latitude,
-            // longitude: currentLoc.coords.longitude,
-            // latitudeDelta: 0.01,
-            // longitudeDelta: 0.01,
-            
-              latitude: 51.05,
-              latitudeDelta: 0.45,
-              longitude: 3.7304,
-              longitudeDelta: 0.5,
-          }}
-        >
-          {cinemas.map((cinema) => {
-            const [lng, lat] = cinema.geometry.coordinates;
-            return (
-              <Marker
-                key={cinema.properties.place_id}
-                coordinate={{ latitude: lat, longitude: lng }}
-                title={cinema.properties.name}
-                pinColor="red"
-              />
-            );
-          })}
-        </MapView>
-      )}
+      <MapView
+        ref={mapRef}
+        style={{ flex: 1 }}
+        provider={PROVIDER_GOOGLE}
+        showsUserLocation
+        showsMyLocationButton
+        initialRegion={{
+          latitude: 51.05, // Gent merkez
+          longitude: 3.7304,
+          latitudeDelta: 0.45,
+          longitudeDelta: 0.5,
+        }}
+        onUserLocationChange={(event) => {
+          const { coordinate } = event.nativeEvent;
+          if (coordinate) {
+            mapRef.current?.animateToRegion({
+              latitude: coordinate.latitude,
+              longitude: coordinate.longitude,
+              latitudeDelta: 0.01,
+              longitudeDelta: 0.01,
+            });
+          }
+        }}
+      >
+        {cinemas?.map((cinema) => {
+          const [lng, lat] = cinema.geometry.coordinates;
+          return (
+            <Marker
+              key={cinema.properties.place_id}
+              coordinate={{ latitude: lat, longitude: lng }}
+              title={cinema.properties.name}
+              pinColor="red"
+            />
+          );
+        })}
+      </MapView>
     </View>
   );
 };
